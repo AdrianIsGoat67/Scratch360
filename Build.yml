@@ -1,0 +1,27 @@
+name: Build Scratch360
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build with the libxenon toolchain
+        run: |
+          docker run --rm -v "$PWD":/app -w /app free60/libxenon:latest make
+
+      - name: List output
+        run: ls -la
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: scratch360
+          path: |
+            scratch360.elf32
+            scratch360.elf
+            
