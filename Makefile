@@ -6,7 +6,7 @@ OBJCOPY := $(DEVKITXENON)/bin/xenon-objcopy
 
 CFLAGS  := -O2 -DXENON -m32 -mcpu=cell -mtune=cell -mpowerpc64 -fno-pic \
            -I$(DEVKITXENON)/usr/include
-LDFLAGS := -n -T $(DEVKITXENON)/app.lds \
+LDFLAGS := -m32 -n -T $(DEVKITXENON)/app.lds \
            -L$(DEVKITXENON)/xenon/lib/32 -L$(DEVKITXENON)/usr/lib
 LIBS    := -lxenon -lm
 
